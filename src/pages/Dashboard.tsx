@@ -1,10 +1,55 @@
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Progress } from "@/components/ui/progress";
-import { Camera, History, Plus, Settings, Sparkles, TrendingUp, User } from "lucide-react";
-import { Link } from "react-router-dom";
+import { Camera, History, Plus, Settings, Sparkles, TrendingUp, User, LogOut } from "lucide-react";
+import { Link, useNavigate } from "react-router-dom";
+import { useAuth } from "@/hooks/useAuth";
+import { useEffect } from "react";
+import { toast } from "sonner";
 
 const Dashboard = () => {
+  const { user, loading, signOut } = useAuth();
+  const navigate = useNavigate();
+
+  // Redirect to auth if not logged in
+  useEffect(() => {
+    if (!loading && !user) {
+      navigate("/auth");
+    }
+  }, [user, loading, navigate]);
+
+  const handleSignOut = async () => {
+    const { error } = await signOut();
+    if (error) {
+      toast.error("Failed to sign out");
+    } else {
+      toast.success("Signed out successfully");
+      navigate("/");
+    }
+  };
+
+  // Show loading state
+  if (loading) {
+    return (
+      <div className="min-h-screen flex items-center justify-center">
+        <div className="text-center">
+          <div className="w-16 h-16 mx-auto mb-4 rounded-xl gradient-primary flex items-center justify-center animate-pulse">
+            <Sparkles className="w-8 h-8 text-white" />
+          </div>
+          <p className="text-muted-foreground">Loading...</p>
+        </div>
+      </div>
+    );
+  }
+
+  // Don't render if no user
+  if (!user) {
+    return null;
+  }
+
+  // Get display name from user metadata or email
+  const displayName = user.user_metadata?.display_name || user.email?.split('@')[0] || "User";
+
   // Mock data for demonstration
   const dailyGoal = 2000;
   const consumed = 1450;
@@ -53,14 +98,22 @@ const Dashboard = () => {
               <span className="text-xl font-bold">Cal AI</span>
             </Link>
             <div className="flex items-center gap-2">
-              <Button variant="ghost" size="icon">
+              <Button variant="ghost" size="icon" title="History">
                 <History className="w-5 h-5" />
               </Button>
-              <Button variant="ghost" size="icon">
+              <Button variant="ghost" size="icon" title="Settings">
                 <Settings className="w-5 h-5" />
               </Button>
-              <Button variant="ghost" size="icon">
+              <Button variant="ghost" size="icon" title="Profile">
                 <User className="w-5 h-5" />
+              </Button>
+              <Button 
+                variant="ghost" 
+                size="icon" 
+                onClick={handleSignOut}
+                title="Sign Out"
+              >
+                <LogOut className="w-5 h-5" />
               </Button>
             </div>
           </div>
@@ -70,7 +123,7 @@ const Dashboard = () => {
       <main className="container mx-auto px-4 py-8 max-w-6xl">
         {/* Welcome Section */}
         <div className="mb-8">
-          <h1 className="text-3xl font-bold mb-2">Good afternoon, João!</h1>
+          <h1 className="text-3xl font-bold mb-2">Good afternoon, {displayName}!</h1>
           <p className="text-muted-foreground">Here's your nutrition summary for today</p>
         </div>
 

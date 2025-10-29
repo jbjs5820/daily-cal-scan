@@ -14,7 +14,102 @@ export type Database = {
   }
   public: {
     Tables: {
-      [_ in never]: never
+      meals: {
+        Row: {
+          calories: number
+          carbs: number | null
+          created_at: string
+          fats: number | null
+          food_name: string
+          id: string
+          image_url: string | null
+          meal_type: string | null
+          protein: number | null
+          user_id: string
+        }
+        Insert: {
+          calories: number
+          carbs?: number | null
+          created_at?: string
+          fats?: number | null
+          food_name: string
+          id?: string
+          image_url?: string | null
+          meal_type?: string | null
+          protein?: number | null
+          user_id: string
+        }
+        Update: {
+          calories?: number
+          carbs?: number | null
+          created_at?: string
+          fats?: number | null
+          food_name?: string
+          id?: string
+          image_url?: string | null
+          meal_type?: string | null
+          protein?: number | null
+          user_id?: string
+        }
+        Relationships: []
+      }
+      profiles: {
+        Row: {
+          avatar_url: string | null
+          created_at: string
+          display_name: string | null
+          id: string
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          avatar_url?: string | null
+          created_at?: string
+          display_name?: string | null
+          id?: string
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          avatar_url?: string | null
+          created_at?: string
+          display_name?: string | null
+          id?: string
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
+      user_goals: {
+        Row: {
+          daily_calories: number | null
+          id: string
+          target_carbs: number | null
+          target_fats: number | null
+          target_protein: number | null
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          daily_calories?: number | null
+          id?: string
+          target_carbs?: number | null
+          target_fats?: number | null
+          target_protein?: number | null
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          daily_calories?: number | null
+          id?: string
+          target_carbs?: number | null
+          target_fats?: number | null
+          target_protein?: number | null
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never
